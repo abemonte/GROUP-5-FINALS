@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f6f8">
+  <title>LabLedger — Computer Lab Usage</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <div id="authScreen" class="auth-screen" hidden>
+    <div class="auth-visual">
+      <div class="brand brand-light"><span class="brand-mark">L</span><span>LabLedger</span></div>
+      <div class="auth-copy">
+        <span class="eyebrow">COMPUTER LAB OPERATIONS</span>
+        <h1>Every session,<br>clearly accounted for.</h1>
+        <p>Track computer usage, keep billing accurate, and see how your lab is being used.</p>
+      </div>
+      <div class="visual-footer"><span class="status-dot"></span> Local and private by design</div>
+      <div class="orb orb-one"></div><div class="orb orb-two"></div>
+    </div>
+    <main class="auth-panel">
+      <div id="authCard" class="auth-card">
+        <div class="brand brand-dark"><span class="brand-mark">L</span><span>LabLedger</span></div>
+        <p class="eyebrow auth-eyebrow" id="authEyebrow">WELCOME BACK</p>
+        <h2 id="authTitle">Sign in to your lab</h2>
+        <p class="muted" id="authDescription">Use your authorized account to continue.</p>
+        <form id="authForm" class="form-stack">
+          <label for="authUsername">Username</label>
+          <input id="authUsername" name="username" autocomplete="username" required minlength="3" maxlength="32" placeholder="Your username">
+          <label for="authPassword">Password</label>
+          <input id="authPassword" name="password" type="password" autocomplete="current-password" required minlength="10" maxlength="256" placeholder="Your password">
+          <div id="inviteField" class="invite-field" hidden>
+            <label for="authInviteCode">Verification code</label>
+            <input id="authInviteCode" name="verificationCode" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="32" placeholder="32-character code from your lab contact">
+            <small>Ask an authorized lab contact for the code.</small>
+          </div>
+          <button class="button button-primary button-wide" id="authSubmit" type="submit">Sign in <span aria-hidden="true">→</span></button>
+          <p id="authMessage" class="form-message" role="alert"></p>
+        </form>
+        <p class="auth-switch" id="authSwitch"><span id="authSwitchText">Need an account?</span> <button type="button" id="authToggle">Create account</button></p>
+        <p class="auth-note"><span class="lock-icon">▣</span> Your records stay on this computer.</p>
+      </div>
+    </main>
+  </div>
+
+  <div id="appShell" class="app-shell" hidden>
+    <aside class="sidebar">
+      <a class="brand brand-dark" href="#overview" aria-label="LabLedger home"><span class="brand-mark">L</span><span>LabLedger</span></a>
+      <div class="workspace-label">WORKSPACE</div>
+      <nav class="side-nav" aria-label="Main navigation">
+        <button class="nav-link active" data-view="overview"><span class="nav-icon">◫</span>Overview</button>
+        <button class="nav-link" data-view="sessions"><span class="nav-icon">▤</span>Usage sessions</button>
+        <button class="nav-link" data-view="reports"><span class="nav-icon">▥</span>Daily reports</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="privacy-card"><span class="privacy-icon">✳</span><div><strong>Local workspace</strong><small>Your data stays on this device.</small></div></div>
+        <div class="account-row"><div class="avatar" id="userAvatar">U</div><div class="account-name"><strong id="currentUsername">User</strong><small>Authorized account</small></div><button id="logoutButton" class="icon-button logout-button" title="Sign out" aria-label="Sign out">↗</button></div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="breadcrumbs"><span>LabLedger</span><span class="crumb-divider">/</span><strong id="currentPage">Overview</strong></div>
+        <div class="topbar-right"><span class="local-pill"><span class="status-dot"></span> LOCAL SYSTEM</span><button id="topAddButton" class="button button-primary"><span class="plus">＋</span> Add session</button></div>
+      </header>
+
+      <section id="view-overview" class="view active-view">
+        <div class="page-heading"><div><p class="eyebrow">LAB AT A GLANCE</p><h1>Overview</h1><p class="muted">A clear picture of your computer lab activity.</p></div><div class="today-label" id="todayLabel"></div></div>
+        <div class="stats-grid">
+          <article class="stat-card"><div class="stat-top"><span>Total sessions</span><span class="stat-icon icon-indigo">▤</span></div><strong id="statSessions">0</strong><small>Recorded usage sessions</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Minutes used today</span><span class="stat-icon icon-teal">◷</span></div><strong id="statMinutes">0</strong><small>Across all computers</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Fees today</span><span class="stat-icon icon-amber">₱</span></div><strong id="statFees">₱0.00</strong><small>After applicable discounts</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Computers used today</span><span class="stat-icon icon-blue">▦</span></div><strong id="statComputers">0 <em>/ 30</em></strong><small>Active computers</small></article>
+        </div>
+        <section class="content-card recent-card">
+          <div class="card-heading"><div><h2>Recent sessions</h2><p>Latest recorded activity from your lab.</p></div><button class="text-button" data-goto="sessions">View all sessions <span>→</span></button></div>
+          <div id="recentTable" class="table-wrap"></div>
+        </section>
+        <div class="bottom-grid">
+          <section class="content-card rate-card"><div class="section-icon rate-icon">₱</div><div><h2>Simple, consistent billing</h2><p>Student ₱25 · Faculty ₱40 · Guest ₱60 per hour. Sessions over 120 minutes receive a 10% discount.</p></div></section>
+          <section class="content-card computers-card"><div class="card-heading compact"><div><h2>Computer activity</h2><p>Today's usage by workstation</p></div><span class="live-indicator"><i></i> TODAY</span></div><div id="computerActivity" class="computer-activity"></div></section>
+        </div>
+      </section>
+
+      <section id="view-sessions" class="view">
+        <div class="page-heading"><div><p class="eyebrow">USAGE REGISTER</p><h1>Usage sessions</h1><p class="muted">Search and review recorded computer sessions.</p></div><button class="button button-primary" id="sessionsAddButton"><span class="plus">＋</span> Add session</button></div>
+        <section class="content-card session-card">
+          <div class="toolbar"><div class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Search ID, name, or user ID" aria-label="Search sessions"></div><select id="computerFilter" aria-label="Filter by computer"><option value="">All computers</option></select><select id="sortSelect" aria-label="Sort sessions"><option value="newest">Newest first</option><option value="fee">Highest fee</option><option value="oldest">Oldest first</option></select></div>
+          <div id="sessionsTable" class="table-wrap"></div>
+          <div class="table-foot"><span id="sessionCount">0 sessions</span><span>Fees shown in PHP</span></div>
+        </section>
+      </section>
+
+      <section id="view-reports" class="view">
+        <div class="page-heading"><div><p class="eyebrow">DAILY SUMMARY</p><h1>Usage reports</h1><p class="muted">Understand usage and billing for any date.</p></div></div>
+        <section class="content-card report-controls"><div><h2>Daily usage report</h2><p>Choose a date to see totals and the most-used computers.</p></div><label class="date-field">Report date<input type="date" id="reportDate"></label></section>
+        <div id="reportContent" class="report-content"></div>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="sessionDialog" class="session-dialog">
+    <form id="sessionForm" method="dialog">
+      <div class="dialog-heading"><div><p class="eyebrow">NEW RECORD</p><h2>Add usage session</h2><p class="muted">Enter the completed computer session details.</p></div><button type="button" class="icon-button close-dialog" aria-label="Close">×</button></div>
+      <div class="form-grid">
+        <label>Session ID<input name="sessionId" required maxlength="60" placeholder="SES-005"></label>
+        <label>User ID<input name="userId" required maxlength="60" placeholder="2026-020"></label>
+        <label class="span-two">User name<input name="userName" required maxlength="120" placeholder="Full name"></label>
+        <label>User type<select name="userType" required><option value="Student">Student · ₱25/hour</option><option value="Faculty">Faculty · ₱40/hour</option><option value="Guest">Guest · ₱60/hour</option></select></label>
+        <label>Date<input name="date" type="date" required></label>
+        <label>Computer number<select name="computerNumber" required id="computerSelect"></select></label>
+        <label>Minutes used<input name="minutesUsed" type="number" min="1" max="1000000" required placeholder="90"></label>
+      </div>
+      <div class="fee-preview"><div><span>Estimated fee</span><small id="discountHint">Minute-based billing · PHP</small></div><strong id="feePreview">₱0.00</strong></div>
+      <p id="sessionMessage" class="form-message" role="alert"></p>
+      <div class="dialog-actions"><button type="button" class="button button-secondary close-dialog">Cancel</button><button type="submit" class="button button-primary" id="saveSessionButton">Save session <span>→</span></button></div>
+    </form>
+  </dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

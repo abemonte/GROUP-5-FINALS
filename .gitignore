@@ -1,0 +1,18 @@
+# Local records and account hashes may contain private information.
+usage_records.txt
+usage_records.txt.tmp
+authorized_users.txt
+invite_code_hash.txt
+Screenshot - *.png
+
+# Compiled Windows output and build artifacts.
+*.exe
+*.obj
+*.pdb
+*.ilk
+*.lib
+*.exp
+*.tmp
+build/
+out/
+.vs/
